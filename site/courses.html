@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсы китайского языка - Hanzi Flow</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="courses.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<body>
+       <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">&#28450;</div>
+                    <div class="logo-text">
+                        <span class="logo-main">Hanzi Flow</span>
+                        <span class="logo-sub">Поток иероглифов</span>
+                    </div>
+                </a>
+                
+                <nav class="nav">
+                    <div class="nav-center">
+                        <ul class="nav-list">
+                            <li><a href="index.html" >Главная</a></li>
+                            <li><a href="courses.html" class="active">Курсы</a></li>
+                            <li><a href="index.html#teachers">Преподаватели</a></li>
+                            <li><a href="index.html#reviews">Отзывы</a></li>
+                            <li><a href="about.html">О нас</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-buttons">
+                        <a href="account.html" class="btn-outline">Войти</a>
+                        <a href="#" class="btn-primary btn-small" data-modal="signup-modal">Начать бесплатно</a>
+                    </div>
+                </nav>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Модальное окно для записи на бесплатный урок -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2>Регистрация на бесплатный курс</h2>
+                <p>Начните изучать китайский язык прямо сейчас</p>
+            </div>
+            <form class="signup-form">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" placeholder="Введите ваше имя" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Ваш возраст</label>
+                    <input type="number" id="age" placeholder="Сколько вам лет?" min="8" max="99" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="email" placeholder="example@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="agreement" required>
+                    <label for="agreement">Я соглашаюсь на обработку персональных данных</label>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-submit btn-hero-main">
+                    <i class="fas fa-paper-plane"></i>
+                    Зарегистрироваться бесплатно
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Главный экран страницы курсов -->
+    <section class="courses-hero">
+        <!-- Фонарики в углах -->
+        <div class="lantern-container lantern-top-left">
+            <div class="lantern-image-placeholder">
+                <img src="pic/fonarik.png" class="lantern-img-real" alt="Китайский фонарик">
+            </div>
+            <div class="lantern-glow"></div>
+        </div>
+        
+        <div class="lantern-container lantern-top-right">
+            <div class="lantern-image-placeholder">
+                <img src="pic/fonarik.png" class="lantern-img-real" alt="Китайский фонарик">
+            </div>
+            <div class="lantern-glow"></div>
+        </div>
+         <!-- Фоновые иероглифы для главного блока -->
+        <div class="hero-bg-character hero-bg-1">學</div>
+        <div class="hero-bg-character hero-bg-2">語</div>
+        <div class="hero-bg-character hero-bg-3">漢</div>
+        <div class="hero-bg-character hero-bg-4">文</div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">НАШИ КУРСЫ</h1>
+                <p class="hero-subtitle">Погрузитесь в изучение китайского языка с нашими интерактивными программами для любого уровня подготовки</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <!-- Блок фильтров и поиска -->
+    <section class="courses-filters">
+        <div class="container">
+            <h2 class="section-title">Выберите программу, соответствующую вашим целям и уровню подготовки</h2>
+            
+            <div class="filters-container">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all" id="all">Все курсы</button>
+                    <button class="filter-btn" data-filter="beginner" id="beginner">Основы</button>
+                    <button class="filter-btn" data-filter="business" id="business">Бизнес</button>
+                    <button class="filter-btn" data-filter="exams" id="exams">Подготовка к экзаменам</button>
+                    <button class="filter-btn" data-filter="conversation" id="conv">Разговорные</button>
+                    <button class="filter-btn" data-filter="travel" id="travel">Путешествия</button>
+                    <button class="filter-btn" data-filter="culture" id="culture">Культура</button>
+                </div>
+                
+                <div class="courses-search">
+                    <input type="text" id="course-search" placeholder="Поиск курсов по тематике, уровню или названию...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сетка курсов -->
+    <section class="courses-grid-section">
+        <div class="container">
+            <div class="courses-grid">
+                <!-- Вводный курс для начинающих -->
+                <div class="course-card" data-category="beginner" data-level="начальный">
+                    <div class="course-badge">Бесплатно</div>
+                    <div class="course-bg-character">入</div>
+                    <div class="course-icon"><i class="fas fa-door-open"></i></div>
+                    <h3>Вводный курс для начинающих</h3>
+                    <p class="course-description">Освойте основы китайского языка за 5 уроков. Идеально для тех, кто только начинает свой путь.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Начальный уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>5 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">Бесплатно</div>
+                        <div class="original-price">5 000 ₽</div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary btn-hero-main" data-course="beginner-intro">Начать обучение</button>
+                </div>
+                
+                <!-- Китайский для начинающих - начальный -->
+                <div class="course-card" data-category="beginner" data-level="начальный">
+                    <div class="course-badge">Популярный</div>
+                    <div class="course-bg-character">基</div>
+                    <div class="course-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Китайский для начинающих</h3>
+                    <p class="course-description">Полный курс для новичков. Иероглифы, произношение, основные фразы и грамматика.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Начальный уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>30 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">24 900 ₽</div>
+                        <div class="original-price">29 900 ₽</div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="beginner-full">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Китайский для начинающих - средний -->
+                <div class="course-card" data-category="beginner" data-level="средний">
+                    <div class="course-bg-character">進</div>
+                    <div class="course-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Китайский для продолжающих</h3>
+                    <p class="course-description">Углубленное изучение грамматики, расширение словарного запаса, сложные конструкции.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Средний уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>40 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">34 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="intermediate">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Китайский для начинающих - продвинутый -->
+                <div class="course-card" data-category="beginner" data-level="продвинутый">
+                    <div class="course-bg-character">高</div>
+                    <div class="course-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Продвинутый китайский</h3>
+                    <p class="course-description">Свободное общение на любые темы, идиомы, сленг, чтение литературы в оригинале.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Продвинутый уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>50 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">49 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="advanced">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Деловой китайский - начальный -->
+                <div class="course-card" data-category="business" data-level="начальный">
+                    <div class="course-badge">Акция</div>
+                    <div class="course-bg-character">商</div>
+                    <div class="course-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Деловой китайский: Основы</h3>
+                    <p class="course-description">Бизнес-лексика, проведение встреч, деловая переписка, телефонные переговоры.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Начальный уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>25 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">31 900 ₽</div>
+                        <div class="original-price">39 900 ₽</div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="business-basic">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Деловой китайский - средний -->
+                <div class="course-card" data-category="business" data-level="средний">
+                    <div class="course-bg-character">談</div>
+                    <div class="course-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Деловые переговоры</h3>
+                    <p class="course-description">Искусство переговоров, подготовка контрактов, разрешение конфликтных ситуаций.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Средний уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>30 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">42 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="business-negotiations">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Деловой китайский - продвинутый -->
+                <div class="course-card" data-category="business" data-level="продвинутый">
+                    <div class="course-bg-character">領</div>
+                    <div class="course-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Китайский для руководителей</h3>
+                    <p class="course-description">Стратегическое планирование, управление командой, публичные выступления.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Продвинутый уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>35 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">59 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="business-executive">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Подготовка к HSK 1-2 -->
+                <div class="course-card" data-category="exams" data-level="начальный">
+                    <div class="course-badge">Скидка 15%</div>
+                    <div class="course-bg-character">考</div>
+                    <div class="course-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Подготовка к HSK 1-2</h3>
+                    <p class="course-description">Полная подготовка к экзаменам начального уровня. Практика всех аспектов экзамена.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Начальный уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>20 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">21 250 ₽</div>
+                        <div class="original-price">25 000 ₽</div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="hsk-1-2">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Подготовка к HSK 3-4 -->
+                <div class="course-card" data-category="exams" data-level="средний">
+                    <div class="course-bg-character">試</div>
+                    <div class="course-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Подготовка к HSK 3-4</h3>
+                    <p class="course-description">Интенсивная подготовка к среднему уровню. Техники выполнения заданий, типичные ошибки.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Средний уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>30 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">34 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="hsk-3-4">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Подготовка к HSK 5-6 -->
+                <div class="course-card" data-category="exams" data-level="продвинутый">
+                    <div class="course-badge">Интенсив</div>
+                    <div class="course-bg-character">證</div>
+                    <div class="course-icon"><i class="fas fa-award"></i></div>
+                    <h3>Подготовка к HSK 5-6</h3>
+                    <p class="course-description">Экспресс-подготовка к высоким уровням. Сложные тексты, аудирование, эссе.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Продвинутый уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>40 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">54 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="hsk-5-6">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Разговорный курс - начальный -->
+                <div class="course-card" data-category="conversation" data-level="начальный">
+                    <div class="course-badge">Новый</div>
+                    <div class="course-bg-character">話</div>
+                    <div class="course-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Разговорный клуб: Начальный</h3>
+                    <p class="course-description">Практика общения на повседневные темы с носителями языка и другими учениками.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Начальный уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>15 занятий</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">18 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="conversation-basic">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Разговорный курс - средний -->
+                <div class="course-card" data-category="conversation" data-level="средний">
+                    <div class="course-bg-character">聊</div>
+                    <div class="course-icon"><i class="fas fa-users"></i></div>
+                    <h3>Разговорный клуб: Средний</h3>
+                    <p class="course-description">Обсуждение актуальных тем, культурных особенностей, дискуссии и дебаты.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Средний уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>20 занятий</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">26 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="conversation-intermediate">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Разговорный курс - продвинутый -->
+                <div class="course-card" data-category="conversation" data-level="продвинутый">
+                    <div class="course-bg-character">辯</div>
+                    <div class="course-icon"><i class="fas fa-microphone-alt"></i></div>
+                    <h3>Мастерская разговорной речи</h3>
+                    <p class="course-description">Публичные выступления, ведение переговоров, искусство убеждения на китайском.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Продвинутый уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>25 занятий</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">38 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="conversation-master">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Китайский для путешествий -->
+                <div class="course-card" data-category="travel" data-level="начальный">
+                    <div class="course-badge">Популярный</div>
+                    <div class="course-bg-character">旅</div>
+                    <div class="course-icon"><i class="fas fa-plane"></i></div>
+                    <h3>Китайский для путешествий</h3>
+                    <p class="course-description">Фразы для аэропорта, отеля, ресторана, шоппинга и осмотра достопримечательностей.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Начальный уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>18 уроков</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">22 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="travel">Подробнее о курсе</button>
+                </div>
+                
+                <!-- Китайская культура -->
+                <div class="course-card" data-category="culture" data-level="средний">
+                    <div class="course-bg-character">文</div>
+                    <div class="course-icon"><i class="fas fa-dragon"></i></div>
+                    <h3>Китайская культура и традиции</h3>
+                    <p class="course-description">Изучение языка через культуру: история, искусство, праздники, кухня, философия.</p>
+                    
+                    <div class="course-details">
+                        <span class="course-level">Средний уровень</span>
+                        <div class="course-lessons">
+                            <i class="fas fa-book-open"></i>
+                            <span>22 урока</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-price">
+                        <div class="current-price">28 900 ₽</div>
+                        <div class="original-price"></div>
+                    </div>
+                    
+                    <button class="course-btn btn-primary" data-course="culture">Подробнее о курсе</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="cta courses-cta">
+        <div class="container">
+            <h2 class="cta-title">Не можете выбрать курс?</h2>
+            <p class="cta-subtitle">Пройдите бесплатный тест и получите персонализированные рекомендации</p>
+            <a href="#" class="btn-primary btn-cta btn-hero-main" data-modal="signup-modal">Пройти тест бесплатно <i class="fas fa-arrow-right"></i></a>
+            <p class="cta-login">Уже есть аккаунт? <a href="account.html">Войти</a></p>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">&#28450;</div>
+                        <div class="logo-text">
+                            <span class="logo-main">Hanzi Flow</span>
+                            <span class="logo-sub">Поток иероглифов</span>
+                        </div>
+                    </a>
+                    <p class="footer-description">Инновационная платформа для изучения китайского языка через погружение и интерактивные технологии.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>О платформе</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="courses.html">Курсы</a></li>
+                        <li><a href="#teachers">Преподаватели</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Курсы</h3>
+                    <ul class="footer-links">
+                        <li><a href="courses.html#all">Все курсы</a></li>
+                        <li><a href="courses.html#beginner">Основы</a></li>
+                        <li><a href="courses.html#business">Бизнес</a></li>
+                        <li><a href="courses.html#exams">Подготовка к экзаменам</a></li>
+                        <li><a href="courses.html#conv">Разговорные</a></li>
+                        <li><a href="courses.html#travel">Путешествия</a></li>
+                        <li><a href="courses.html#culture">Культура</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Поддержка: +7 (800) 123-45-67</a></li>
+                        <li><a href="#">Вопросы и ответы</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Условия использования</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Hanzi Flow. Все права защищены.</p>
+                <p>Сайт создан для образовательных целей</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="script.js"></script>
+    <script src="script-cources.js"></script>
+</body>
+</html>

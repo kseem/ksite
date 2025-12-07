@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanzi Flow - Изучай китайский </title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">&#28450;</div>
+                    <div class="logo-text">
+                        <span class="logo-main">Hanzi Flow</span>
+                        <span class="logo-sub">Поток иероглифов</span>
+                    </div>
+                </a>
+                
+                <nav class="nav">
+                    <div class="nav-center">
+                        <ul class="nav-list">
+                            <li><a href="index.html" class="active">Главная</a></li>
+                            <li><a href="courses.html">Курсы</a></li>
+                            <li><a href="#teachers">Преподаватели</a></li>
+                            <li><a href="#reviews">Отзывы</a></li>
+                            <li><a href="about.html">О нас</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-buttons">
+                        <a href="account.html" class="btn-outline">Войти</a>
+                        <a href="#" class="btn-primary btn-small" data-modal="signup-modal">Начать бесплатно</a>
+                    </div>
+                </nav>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Модальное окно для записи на бесплатный урок -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2>Регистрация на бесплатный курс</h2>
+                <p>Начните изучать китайский язык прямо сейчас</p>
+            </div>
+            <form class="signup-form">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" placeholder="Введите ваше имя" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Ваш возраст</label>
+                    <input type="number" id="age" placeholder="Сколько вам лет?" min="8" max="99" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="email" placeholder="example@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="agreement" required>
+                    <label for="agreement">Я соглашаюсь на обработку персональных данных</label>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-submit btn-hero-main">
+                    <i class="fas fa-paper-plane"></i>
+                    Зарегистрироваться бесплатно
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Главный экран с фонариками по углам -->
+    <section class="hero">
+        <!-- Фонарики в углах -->
+        <div class="lantern-container lantern-top-left">
+            <div class="lantern-image-placeholder">
+                <img src="pic/fonarik.png" class="lantern-img-real" alt="Китайский фонарик">
+            </div>
+            <div class="lantern-glow"></div>
+        </div>
+        
+        <div class="lantern-container lantern-top-right">
+            <div class="lantern-image-placeholder">
+                <img src="pic/fonarik.png" class="lantern-img-real" alt="Китайский фонарик">
+            </div>
+            <div class="lantern-glow"></div>
+        </div>
+        
+        <div class="lantern-container lantern-bottom-left">
+            <div class="lantern-image-placeholder">
+                <img src="pic/fonarik.png" class="lantern-img-real" alt="Китайский фонарик">
+            </div>
+            <div class="lantern-glow"></div>
+        </div>
+        
+        <div class="lantern-container lantern-bottom-right">
+            <div class="lantern-image-placeholder">
+                <img src="pic/fonarik.png" class="lantern-img-real" alt="Китайский фонарик">
+            </div>
+            <div class="lantern-glow"></div>
+        </div>
+        
+        <!-- Фоновые иероглифы для главного блока -->
+        <div class="hero-bg-character hero-bg-1">學</div>
+        <div class="hero-bg-character hero-bg-2">語</div>
+        <div class="hero-bg-character hero-bg-3">漢</div>
+        <div class="hero-bg-character hero-bg-4">文</div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">ПОГРУЗИТЕСЬ В МИР КИТАЙСКОГО ЯЗЫКА</h1>
+                <p class="hero-subtitle">Изучайте китайский с помощью интерактивных уроков, AI-тренажеров и погружения в культуру</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary btn-large btn-hero-main" data-modal="signup-modal">
+                        Начать бесплатно
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Специальное предложение - бегущая строка -->
+    <section class="special-offer-marquee">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <div class="marquee-item">
+                    <i class="fas fa-gift"></i>
+                    <span>Специальное предложение только для новых учеников: вводный курс для начинающих БЕСПЛАТНО</span>
+                </div>
+                <div class="marquee-item">
+                    <i class="fas fa-percentage"></i>
+                    <span>Специальное предложение только для новых учеников: вводный курс для начинающих БЕСПЛАТНО</span>
+                </div>
+                <div class="marquee-item">
+                    <i class="fas fa-user-check"></i>
+                    <span>Специальное предложение только для новых учеников: вводный курс для начинающих БЕСПЛАТНО</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Таймер акции -->
+    <section class="offer-timer-section">
+        <div class="container">
+            <div class="timer-content">
+                <h3>Предложение действует:</h3>
+                <div class="timer-display">
+                    <div class="time-unit">
+                        <span class="time-value" id="timer-hours">23</span>
+                        <span class="time-label">часов</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="timer-minutes">59</span>
+                        <span class="time-label">минут</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="timer-seconds">59</span>
+                        <span class="time-label">секунд</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок "Начните за 5 минут" -->
+    <section class="quick-start">
+    <div class="container">
+        <div class="quick-start-header">
+            <h2 class="section-title">Начните за 5 минут</h2>
+            <p class="section-subtitle">Попробуйте прямо сейчас - выучите свои первые иероглифы и основные фразы</p>
+        </div>
+        <div class="quick-start-content">
+            <!-- Левая часть - интерактивный иероглиф -->
+            <div class="interactive-character">
+                <div class="character-card">
+                    <div class="character-display">
+                        <div class="character-large" id="main-character">你</div>
+                        <div class="character-info">
+                            <div class="character-pinyin" id="character-pinyin">nǐ</div>
+                            <div class="character-meaning" id="character-meaning">ты, вы</div>
+                        </div>
+                    </div>
+                    <div class="character-controls">
+                        <!-- Удалены кнопки прослушать и потренировать написание -->
+                        <button class="character-btn" id="next-btn">
+                            <i class="fas fa-forward"></i>
+                            <span>Следующий иероглиф</span>
+                        </button>
+                    </div>
+                    <div class="character-examples">
+                        <h3>Примеры использования:</h3>
+                        <!-- Добавлено 5 примеров вместо 2 -->
+                        <div class="example-item">
+                            <span class="example-chinese">你好</span>
+                            <span class="example-pinyin">nǐ hǎo</span>
+                            <span class="example-translation">Здравствуйте</span>
+                        </div>
+                        <div class="example-item">
+                            <span class="example-chinese">你叫什么名字</span>
+                            <span class="example-pinyin">nǐ jiào shénme míngzi</span>
+                            <span class="example-translation">Как тебя зовут?</span>
+                        </div>
+                        <div class="example-item">
+                            <span class="example-chinese">你好吗</span>
+                            <span class="example-pinyin">nǐ hǎo ma</span>
+                            <span class="example-translation">Как дела?</span>
+                        </div>
+                        <div class="example-item">
+                            <span class="example-chinese">你在哪里</span>
+                            <span class="example-pinyin">nǐ zài nǎlǐ</span>
+                            <span class="example-translation">Где ты?</span>
+                        </div>
+                        <div class="example-item">
+                            <span class="example-chinese">你几岁</span>
+                            <span class="example-pinyin">nǐ jǐ suì</span>
+                            <span class="example-translation">Сколько тебе лет?</span>
+                        </div>
+                    </div>
+                    <div class="character-counter">
+                        <p>Изучено иероглифов: <span id="character-count">1</span>/5</p>
+                    </div>
+                </div>
+            </div>
+                
+                <!-- Правая часть - основные фразы -->
+                <div class="quick-phrases">
+                    <div class="phrases-card">
+                        <h3>Основные фразы для начала</h3>
+                        
+                        <div class="phrase-item">
+                            <div class="phrase-chinese">
+                                <span class="phrase-text">你好</span>
+                                <button class="phrase-play" data-phrase="nǐ hǎo">
+                                    <i class="fas fa-play-circle"></i>
+                                </button>
+                            </div>
+                            <div class="phrase-details">
+                                <span class="phrase-pinyin">nǐ hǎo</span>
+                                <span class="phrase-translation">Здравствуйте / Привет</span>
+                            </div>
+                        </div>
+                        
+                        <div class="phrase-item">
+                            <div class="phrase-chinese">
+                                <span class="phrase-text">谢谢</span>
+                                <button class="phrase-play" data-phrase="xiè xie">
+                                    <i class="fas fa-play-circle"></i>
+                                </button>
+                            </div>
+                            <div class="phrase-details">
+                                <span class="phrase-pinyin">xiè xie</span>
+                                <span class="phrase-translation">Спасибо</span>
+                            </div>
+                        </div>
+                        
+                        <div class="phrase-item">
+                            <div class="phrase-chinese">
+                                <span class="phrase-text">对不起</span>
+                                <button class="phrase-play" data-phrase="duì bu qǐ">
+                                    <i class="fas fa-play-circle"></i>
+                                </button>
+                            </div>
+                            <div class="phrase-details">
+                                <span class="phrase-pinyin">duì bu qǐ</span>
+                                <span class="phrase-translation">Извините</span>
+                            </div>
+                        </div>
+                        
+                        <div class="phrase-item">
+                            <div class="phrase-chinese">
+                                <span class="phrase-text">再见</span>
+                                <button class="phrase-play" data-phrase="zài jiàn">
+                                    <i class="fas fa-play-circle"></i>
+                                </button>
+                            </div>
+                            <div class="phrase-details">
+                                <span class="phrase-pinyin">zài jiàn</span>
+                                <span class="phrase-translation">До свидания</span>
+                            </div>
+                        </div>
+                        
+                        <div class="phrases-cta">
+                            <p>Зарегистрируйся и выучи 100 полезных фраз в нашем бесплатном курсе для начинающих</p>
+                            <a href="#" class="btn-primary btn-hero-main" data-modal="signup-modal">Зарегистрироваться</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Прогресс-бар быстрого старта -->
+            <div class="quick-progress">
+            <div class="progress-header">
+                <h3>Ваш прогресс за 5 минут</h3>
+                <div class="progress-percent" id="progress-percent">25%</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+            </div>
+            <div class="progress-steps">
+                <!-- Измененные шаги прогресса -->
+                <div class="step completed" data-step="1">
+                    <div class="step-icon"><i class="fas fa-check"></i></div>
+                    <div class="step-text">Выучили 1 иероглиф</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-icon">2</div>
+                    <div class="step-text">Выучили 3 иероглифа</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-icon">3</div>
+                    <div class="step-text">Выучили 5 иероглифов</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-icon">4</div>
+                    <div class="step-text">Зарегистрировались</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Слайдер с языками -->
+    <section class="slider-section">
+        <div class="container">
+            <h2 class="section-title centered">Изучайте китайский для любых целей</h2>
+            <div class="slider-container">
+                <button class="slider-arrow slider-prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="slider-wrapper">
+                    <div class="slider-track">
+                        <div class="slider-slide" data-character="旅">
+                            <div class="slide-icon-bg"><i class="fas fa-plane"></i></div>
+                            <div class="character-bg">旅</div>
+                            <h3>Путешествия</h3>
+                            <p>Диалоги в аэропорту, отеле, кафе, достопримечательности. Научитесь общаться с местными жителями и ориентироваться в Китае.</p>
+                        </div>
+                        <div class="slider-slide" data-character="工">
+                            <div class="slide-icon-bg"><i class="fas fa-briefcase"></i></div>
+                            <div class="character-bg">工</div>
+                            <h3>Работа</h3>
+                            <p>Деловая лексика, проведение встреч, переговоры, презентации. Подготовьтесь к работе с китайскими партнерами и коллегами.</p>
+                        </div>
+                        <div class="slider-slide" data-character="考">
+                            <div class="slide-icon-bg"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="character-bg">考</div>
+                            <h3>Экзамены</h3>
+                            <p>Отработка заданий формата HSK, TOEFL, IELTS и других. Получите высокий балл на международных экзаменах.</p>
+                        </div>
+                        <div class="slider-slide" data-character="谈">
+                            <div class="slide-icon-bg"><i class="fas fa-comments"></i></div>
+                            <div class="character-bg">谈</div>
+                            <h3>Общение</h3>
+                            <p>Повседневные темы для неформальных бесед с носителями. Научитесь понимать живую речь и свободно общаться.</p>
+                        </div>
+                        <div class="slider-slide" data-character="文">
+                            <div class="slide-icon-bg"><i class="fas fa-dragon"></i></div>
+                            <div class="character-bg">文</div>
+                            <h3>Культура</h3>
+                            <p>Изучение языка через фильмы, музыку и традиции Китая. Погрузитесь в богатую китайскую культуру и историю.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-arrow slider-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества с новым дизайном карточек -->
+    <section class="advantages">
+        <div class="container">
+            <h2 class="section-title centered">Почему Hanzi Flow работает</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card new-design">
+                    <div class="advantage-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Мнемотехники</h3>
+                    <p>Запоминайте иероглифы через ассоциации и истории, а не зубрежку. Наша система мнемотехник ускоряет запоминание в 3 раза.</p>
+                </div>
+                <div class="advantage-card new-design">
+                    <div class="advantage-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h3>AI-тренажер речи</h3>
+                    <p>Современная система распознавания речи анализирует ваше произношение и тоны в реальном времени, помогая говорить как носитель.</p>
+                </div>
+                <div class="advantage-card new-design">
+                    <div class="advantage-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Контент от носителей</h3>
+                    <p>Учитесь на реальных видео, интервью и фильмах с носителями языка. Понимайте живую речь и культурные особенности.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Путь к языку -->
+    <section class="journey-section">
+        <div class="container">
+            <h2 class="section-title centered">Ваше путешествие в мир китайского</h2>
+            <p class="section-subtitle centered">Пройти путь от новичка до уверенного пользователя языка</p>
+            
+            <div class="journey-container">
+                <div class="journey-horizontal">
+                    <div class="journey-step-horizontal step-1">
+                        <div class="step-number-horizontal">1</div>
+                        <div class="step-content-horizontal">
+                            <h3>Основа иероглифов</h3>
+                            <p>Изучите базовые черты и радикалы. Соберите первые 50 иероглифов через ассоциации и истории.</p>
+                        </div>
+                        <div class="step-icon-horizontal"><i class="fas fa-pen-nib"></i></div>
+                    </div>
+                    
+                    <div class="journey-step-horizontal step-2">
+                        <div class="step-number-horizontal">2</div>
+                        <div class="step-content-horizontal">
+                            <h3>Тоны и произношение</h3>
+                            <p>Научитесь различать 4 тона. Прокачайте произношение с AI-тренером и начните говорить правильно.</p>
+                        </div>
+                        <div class="step-icon-horizontal"><i class="fas fa-volume-up"></i></div>
+                    </div>
+                    
+                    <div class="journey-step-horizontal step-3">
+                        <div class="step-number-horizontal">3</div>
+                        <div class="step-content-horizontal">
+                            <h3>Первые диалоги</h3>
+                            <p>Начните говорить! Практикуйтесь в реальных ситуациях с AI-собеседником и в разговорных клубах.</p>
+                        </div>
+                        <div class="step-icon-horizontal"><i class="fas fa-comments"></i></div>
+                    </div>
+                    
+                    <div class="journey-step-horizontal step-4">
+                        <div class="step-number-horizontal">4</div>
+                        <div class="step-content-horizontal">
+                            <h3>Погружение в культуру</h3>
+                            <p>Смотрите фильмы, читайте статьи и понимайте китайские мемы без перевода. Погрузитесь в контекст.</p>
+                        </div>
+                        <div class="step-icon-horizontal"><i class="fas fa-dragon"></i></div>
+                    </div>
+                    
+                    <div class="journey-step-horizontal step-5">
+                        <div class="step-number-horizontal">5</div>
+                        <div class="step-content-horizontal">
+                            <h3>Свободное общение</h3>
+                            <p>Говорите на любые темы. Присоединяйтесь к разговорным клубам с носителями и используйте язык в жизни.</p>
+                        </div>
+                        <div class="step-icon-horizontal"><i class="fas fa-globe-asia"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Наши преподаватели -->
+    <section class="teachers-section" id="teachers">
+        <div class="container">
+            <h2 class="section-title centered">Наши преподаватели</h2>
+            <p class="section-subtitle centered">Профессионалы с многолетним опытом преподавания китайского языка</p>
+            
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        <img src="pic/jap1.JPG" alt="Анна Чжан">
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Анна Чжан</h3>
+                        <div class="teacher-role">Русский преподаватель, 10 лет опыта</div>
+                        <p class="teacher-bio">Специалист по методике преподавания китайского для русскоязычных студентов. Автор учебных материалов.</p>
+                    </div>
+                </div>
+                
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        <img src="pic/japman.JPG" alt="Ли Вэй">
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Ли Вэй</h3>
+                        <div class="teacher-role">Носитель языка из Пекина, 8 лет опыта</div>
+                        <p class="teacher-bio">Эксперт по произношению и разговорной речи. Специализируется на подготовке к HSK.</p>
+                    </div>
+                </div>
+                
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        <img src="pic/ruswom.JPG" alt="Мария Иванова">
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Мария Иванова</h3>
+                        <div class="teacher-role">Русский преподаватель, 6 лет опыта</div>
+                        <p class="teacher-bio">Специалист по деловому китайскому и подготовке к международным экзаменам.</p>
+                    </div>
+                </div>
+                
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        <img src="pic/rusman.JPG" alt="Чжан Вэй">
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Чжан Вэй</h3>
+                        <div class="teacher-role">Носитель языка из Шанхая, 7 лет опыта</div>
+                        <p class="teacher-bio">Эксперт по китайской культуре и идиоматическим выражениям. Преподает через погружение в культуру.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title centered">Что говорят наши ученики</h2>
+            <div class="reviews-slider">
+                <div class="review-slider-container">
+                    <button class="review-slider-btn review-slider-prev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="review-slider-wrapper">
+                        <div class="review-card active">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Анна" class="review-avatar">
+                                <div class="review-info">
+                                    <h4>Анна К.</h4>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">"За 3 месяца занятий на Hanzi Flow я смогла подготовиться к поездке в Китай. Особенно полезными были диалоги с AI-тренажером - в реальной ситуации я чувствовала себя уверенно!"</p>
+                            <div class="review-date">2 месяца назад</div>
+                        </div>
+                        
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Дмитрий" class="review-avatar">
+                                <div class="review-info">
+                                    <h4>Дмитрий С.</h4>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">"Как бизнесмен, работающий с китайскими партнерами, я оценил курс делового китайского. Уроки по переговорам и презентациям помогли мне улучшить коммуникацию с коллегами."</p>
+                            <div class="review-date">1 месяц назад</div>
+                        </div>
+                        
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="Мария" class="review-avatar">
+                                <div class="review-info">
+                                    <h4>Мария Л.</h4>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">"Методика запоминания иероглифов без зубрежки действительно работает! За полгода я выучила более 500 иероглифов и могу свободно читать простые тексты."</p>
+                            <div class="review-date">3 недели назад</div>
+                        </div>
+                    </div>
+                    <button class="review-slider-btn review-slider-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Вопрос-ответ -->
+    <section class="faq">
+        <!-- Фоновые вопросительные знаки -->
+        <div class="faq-bg-question faq-bg-1">?</div>
+        <div class="faq-bg-question faq-bg-2">?</div>
+        <div class="faq-bg-question faq-bg-3">?</div>
+        <div class="faq-bg-question faq-bg-4">?</div>
+        <div class="faq-bg-question faq-bg-5">?</div>
+        <div class="faq-bg-question faq-bg-6">?</div>
+        
+        <div class="container">
+            <h2 class="section-title centered">Вопрос-ответ</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>С какого уровня можно начать обучение?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Мы предлагаем курсы для всех уровней: от абсолютных новичков (HSK 1) до продвинутых (HSK 6). При регистрации вы пройдете бесплатный тест, который определит ваш текущий уровень и порекомендует подходящую программу.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Как часто нужно заниматься?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Мы рекомендуем заниматься хотя бы 15-20 минут в день для стабильного прогресса. Однако вы можете учиться в своем темпе - все материалы доступны 24/7. Наша статистика показывает, что ученики, занимающиеся 3-4 раза в неделю, достигают лучших результатов.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Есть ли возможность общения с носителями языка?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да! Помимо AI-тренажера, мы регулярно проводим разговорные клубы с носителями языка, где вы можете практиковать речь в реальном времени. Также у нас есть сообщество учеников, где можно найти партнера для языкового обмена.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Можно ли получить сертификат после прохождения курса?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>После успешного завершения любого курса вы получаете электронный сертификат, подтверждающий ваш уровень владения языком. Для подготовки к официальным экзаменам HSK мы предлагаем специализированные курсы с гарантией результата.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta-title">Готовы заговорить на китайском?</h2>
+            <p class="cta-subtitle">Присоединяйтесь к 50+ тысячам учеников, которые уже начали свой путь</p>
+            
+            <div class="cta-stats">
+                <div class="stat-item">
+                    <div class="stat-number">94%</div>
+                    <div class="stat-text">учеников отмечают прогресс уже через месяц</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8</div>
+                    <div class="stat-text">средний рейтинг платформы</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10 000+</div>
+                    <div class="stat-text">слов и фраз в нашей базе</div>
+                </div>
+            </div>
+            
+            <a href="#" class="btn-primary btn-cta btn-hero-main" data-modal="signup-modal">Начать обучение бесплатно <i class="fas fa-arrow-right"></i></a>
+            <p class="cta-login">Уже есть аккаунт? <a href="account.html">Войти</a></p>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">&#28450;</div>
+                        <div class="logo-text">
+                            <span class="logo-main">Hanzi Flow</span>
+                            <span class="logo-sub">Поток иероглифов</span>
+                        </div>
+                    </a>
+                    <p class="footer-description">Инновационная платформа для изучения китайского языка через погружение и интерактивные технологии.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>О платформе</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="courses.html">Курсы</a></li>
+                        <li><a href="#teachers">Преподаватели</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Курсы</h3>
+                    <ul class="footer-links">
+                        <li><a href="courses.html#all">Все курсы</a></li>
+                        <li><a href="courses.html#beginner">Основы</a></li>
+                        <li><a href="courses.html#business">Бизнес</a></li>
+                        <li><a href="courses.html#exams">Экзамены</a></li>
+                        <li><a href="courses.html#conv">Разговорные</a></li>
+                        <li><a href="courses.html#travel">Путешествия</a></li>
+                        <li><a href="courses.html#culture">Культура</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Поддержка: +7 (800) 123-45-67</a></li>
+                        <li><a href="#">Вопросы и ответы</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Условия использования</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Hanzi Flow. Все права защищены.</p>
+                <p>Сайт создан для образовательных целей</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

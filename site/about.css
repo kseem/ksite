@@ -1,0 +1,884 @@
+/* Стили для страницы "О нас" */
+/* Шапка */
+.header {
+    background-color: rgba(26, 26, 29, 0.95);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-primary);
+    position: relative;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    margin-right: 10px;
+    color: var(--accent-color);
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-main {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Oswald', sans-serif;
+}
+
+.logo-sub {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: 40px;
+}
+
+.nav-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-list li {
+    margin: 0;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+    font-size: 1rem;
+}
+
+.nav-list a:hover {
+    color: var(--accent-color);
+}
+
+.nav-list a.active {
+    color: var(--accent-color);
+}
+
+.nav-list a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 30px;
+}
+
+/* Герой-секция */
+.about-hero {
+    padding: 100px 0;
+    background-color: var(--primary-bg);
+    min-height: 40vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.about-hero .container {
+    width: 100%;
+}
+
+.about-hero .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    z-index: 2;
+    position: relative;
+}
+
+.about-hero .hero-title {
+    font-size: 4.2rem;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    position: relative;
+    line-height: 1.2;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.about-hero .hero-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, #FFD700, #FFA500);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.about-hero .hero-subtitle {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 400;
+}
+
+/* Фоновые иероглифы */
+.about-hero .hero-bg-character {
+    position: absolute;
+    font-size: 10rem;
+    color: rgba(255, 215, 0, 0.08);
+    font-weight: bold;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.about-hero .hero-bg-1 {
+    top: 20%;
+    left: 10%;
+    transform: rotate(15deg);
+}
+
+.about-hero .hero-bg-2 {
+    top: 50%;
+    right: 15%;
+    transform: rotate(-10deg) scale(1.2);
+}
+
+.about-hero .hero-bg-3 {
+    bottom: 20%;
+    left: 20%;
+    transform: rotate(5deg);
+}
+
+.about-hero .hero-bg-4 {
+    top: 30%;
+    right: 5%;
+    transform: rotate(-15deg);
+    font-size: 8rem;
+}
+
+/* Миссия и видение - СЛАЙДЕР */
+.mission-slider-section {
+    padding: 100px 0;
+    background-color: var(--primary-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.mission-slider-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="50" y="60" font-size="60" text-anchor="middle" fill="rgba(124,10,2,0.05)">道</text></svg>');
+    background-repeat: repeat;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.mission-slider-section .section-title {
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: white;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.slider-wrapper {
+    width: 800px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+
+.slider-slide {
+    min-width: 100%;
+    padding: 50px;
+    text-align: center;
+    padding: 30px;
+    background-color: rgba(124, 10, 2, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(124, 10, 2, 0.3);
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.5s, transform 0.5s;
+    position: relative;
+    overflow: hidden;
+}
+
+.slider-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+.mission-slide {
+    text-align: center;
+    max-width: 700px;
+    padding: 0 40px;
+}
+
+
+.mission-slide h3 {
+    font-size: 2.2rem;
+    color: white;
+    margin-bottom: 25px;
+    font-family: 'Oswald', sans-serif;
+    position: relative;
+    display: inline-block;
+}
+
+
+.mission-slide p {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.slider-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(124, 10, 2, 0.3);
+    border: 2px solid var(--accent-color);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.slider-btn:hover {
+    background: var(--accent-color);
+    transform: scale(1.1);
+    box-shadow: 0 0 25px var(--accent-color);
+}
+
+.slider-btn:active {
+    transform: scale(0.95);
+}
+
+.slider-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.slider-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(124, 10, 2, 0.3);
+    border: 2px solid var(--accent-color);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dot.active {
+    background: var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-color);
+    transform: scale(1.2);
+}
+
+.dot:hover {
+    background: rgba(124, 10, 2, 0.5);
+    transform: scale(1.1);
+}
+
+/* История компании */
+.history-section {
+    padding: 80px 0;
+    background-color: var(--primary-bg);
+    position: relative;
+}
+
+.history-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.section-title.center {
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.timeline {
+    max-width: 900px;
+    margin: 50px auto 0;
+    position: relative;
+    z-index: 2;
+}
+.timeline-item {
+    display: flex;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row-reverse;
+}
+
+.timeline-date {
+    flex: 0 0 150px;
+    text-align: center;
+    padding: 15px;
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    z-index: 2;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(124, 10, 2, 0.4);
+    font-family: 'Oswald', sans-serif;
+}
+
+.timeline-content {
+    flex: 1;
+    padding: 30px;
+    background-color: rgba(124, 10, 2, 0.1);
+    border-radius: 15px;
+    margin: 0 30px;
+    border: 1px solid rgba(124, 10, 2, 0.3);
+    position: relative;
+}
+
+.timeline-content h3 {
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 15px;
+    font-family: 'Oswald', sans-serif;
+}
+
+.timeline-content p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--accent-color);
+    transform: rotate(45deg);
+}
+
+.timeline-item:nth-child(even) .timeline-content::before {
+    right: -10px;
+}
+
+.timeline-item:nth-child(odd) .timeline-content::before {
+    left: -10px;
+}
+
+/* Команда */
+.team-section {
+    padding: 80px 0;
+    background-color: var(--primary-bg);
+}
+
+.team-section .section-title {
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 50px auto 0;
+}
+
+.team-member {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+    background-color: rgba(124, 10, 2, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(124, 10, 2, 0.3);
+    transition: all 0.3s;
+    text-align: left;
+    aspect-ratio: 4/3;
+}
+
+.team-member:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background-color: rgba(124, 10, 2, 0.2);
+}
+
+.member-photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.team-member:hover .member-photo img {
+    transform: scale(1.05);
+}
+
+.member-photo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(124, 10, 2, 0.3), transparent);
+    z-index: 1;
+}
+
+.member-info {
+    padding: 40px 30px 40px 0;
+}
+
+.member-name {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 10px;
+    font-family: 'Oswald', sans-serif;
+}
+
+.member-role {
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.member-bio {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 25px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+
+
+/* Партнеры */
+.partners-section {
+    padding: 80px 0;
+    background-color: var(--primary-bg);
+}
+
+.partners-section .section-title {
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 50px auto 0;
+}
+
+.partner-logo {
+    text-align: center;
+    padding: 30px;
+    background-color: rgba(124, 10, 2, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(124, 10, 2, 0.3);
+    transition: all 0.3s;
+}
+
+.partner-logo:hover {
+    background-color: rgba(124, 10, 2, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.logo-placeholder {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-weight: bold;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+}
+
+.partner-logo span {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Призыв к действию */
+.about-cta {
+    padding: 100px 0;
+    background: rgba(124, 10, 2, 0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.cta-title {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    color: white;
+    position: relative;
+    z-index: 2;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+}
+
+.cta-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 2;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.btn-cta {
+    padding: 20px 50px;
+    font-size: 1.3rem;
+    position: relative;
+    z-index: 2;
+    animation: pulse-btn 2s infinite;
+    font-family: 'Montserrat', sans-serif;
+}
+
+@keyframes pulse-btn {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes pulse-red {
+    0% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Адаптация для планшетов */
+@media (max-width: 1200px) {
+    .partners-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .slider-wrapper {
+        width: 700px;
+    }
+}
+
+@media (max-width: 992px) {
+    .about-hero .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .slider-container {
+        gap: 15px;
+    }
+    
+    .slider-wrapper {
+        width: 600px;
+    }
+    
+    .mission-slide {
+        padding: 0 20px;
+    }
+    
+    .mission-slide h3 {
+        font-size: 1.8rem;
+    }
+    
+    .mission-slide p {
+        font-size: 1.1rem;
+    }
+    
+    .timeline::before {
+        left: 30px;
+    }
+    
+    .timeline-item {
+        flex-direction: row !important;
+        margin-left: 60px;
+    }
+    
+    .timeline-date {
+        flex: 0 0 120px;
+        position: absolute;
+        left: -60px;
+        top: 0;
+    }
+    
+    .timeline-content {
+        margin-left: 0;
+    }
+    
+    .timeline-content::before {
+        left: -10px !important;
+        right: auto !important;
+    }
+    
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .team-member {
+        grid-template-columns: 1fr;
+        gap: 0;
+        aspect-ratio: auto;
+    }
+    
+    .member-info {
+        padding: 30px;
+    }
+    
+    .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 80px 0 40px;
+    }
+    
+    .about-hero .hero-title {
+        font-size: 2rem;
+    }
+    
+    .about-hero .hero-subtitle {
+        font-size: 1.1rem;
+        padding: 0 20px;
+    }
+    
+    .mission-slider-section {
+        padding: 60px 0;
+    }
+    
+    .slider-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .slider-wrapper {
+        width: 100%;
+        order: 2;
+    }
+    
+    .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+    }
+    
+    .slider-prev {
+        left: 10px;
+    }
+    
+    .slider-next {
+        right: 10px;
+    }
+    
+    .slider-slide {
+        padding: 30px 20px;
+    }
+    
+    .mission-slide {
+        padding: 0 10px;
+    }
+    
+    .mission-slide h3 {
+        font-size: 1.5rem;
+    }
+    
+    .mission-slide p {
+        font-size: 1rem;
+    }
+    
+    .slide-icon {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    .timeline-item {
+        margin-left: 40px;
+    }
+    
+    .timeline-date {
+        left: -40px;
+        width: 80px;
+        padding: 10px;
+        font-size: 1.2rem;
+    }
+    
+    .timeline-content {
+        padding: 20px;
+    }
+    
+    .team-member {
+        grid-template-columns: 1fr;
+    }
+    
+    .member-name {
+        font-size: 1.5rem;
+    }
+    
+    .partners-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .cta-title {
+        font-size: 2rem;
+        padding: 0 20px;
+    }
+    
+    .cta-subtitle {
+        font-size: 1.1rem;
+        padding: 0 20px;
+    }
+    
+    .btn-cta {
+        padding: 18px 35px;
+        font-size: 1.2rem;
+    }
+}

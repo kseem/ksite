@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в аккаунт | Hanzi Flow</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700&family=Cinzel:wght@700;800;900&family=Marcellus&display=swap" rel="stylesheet">
+</head>
+<body>
+
+   <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">&#28450;</div>
+                    <div class="logo-text">
+                        <span class="logo-main">Hanzi Flow</span>
+                        <span class="logo-sub">Поток иероглифов</span>
+                    </div>
+                </a>
+                
+                <nav class="nav">
+                    <div class="nav-center">
+                        <ul class="nav-list">
+                            <li><a href="index.html">Главная</a></li>
+                            <li><a href="courses.html">Курсы</a></li>
+                            <li><a href="index.html#teachers">Преподаватели</a></li>
+                            <li><a href="index.html#reviews">Отзывы</a></li>
+                            <li><a href="about.html">О нас</a></li>
+                        </ul>
+                    </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Модальное окно для записи на бесплатный урок -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2>Регистрация на бесплатный курс</h2>
+                <p>Начните изучать китайский язык прямо сейчас</p>
+            </div>
+            <form class="signup-form">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" placeholder="Введите ваше имя" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Ваш возраст</label>
+                    <input type="number" id="age" placeholder="Сколько вам лет?" min="8" max="99" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="email" placeholder="example@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="agreement" required>
+                    <label for="agreement">Я соглашаюсь на обработку персональных данных</label>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-submit btn-hero-main">
+                    <i class="fas fa-paper-plane"></i>
+                    Зарегистрироваться бесплатно
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Форма входа -->
+    <section class="account-section">
+        <div class="container">
+            <div class="account-container">
+                <div class="account-card">
+                    <div class="account-header">
+                        <h2>Вход в аккаунт</h2>
+                        <p>Введите ваши данные для входа в личный кабинет</p>
+                    </div>
+                    
+                    <form class="account-form" id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Электронная почта</label>
+                            <input type="email" id="login-email" placeholder="example@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password">Пароль</label>
+                            <input type="password" id="login-password" placeholder="Введите пароль" required>
+                        </div>
+                        
+                        <div class="form-options">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="remember-me">
+                                <label for="remember-me">Запомнить меня</label>
+                            </div>
+                            <a href="#" class="forgot-password">Забыли пароль?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-submit btn-hero-main">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Войти
+                        </button>
+                        
+                        <div class="account-divider">
+                            <span>или</span>
+                        </div>
+                        
+                        <div class="social-login">
+                            <button type="button" class="btn-social btn-google">
+                                <i class="fab fa-google"></i>
+                                Войти через Google
+                            </button>
+                            <button type="button" class="btn-social btn-vk">
+                                <i class="fab fa-vk"></i>
+                                Войти через VK
+                            </button>
+                        </div>
+                        
+                        <div class="account-switch">
+                            <p>Еще нет аккаунта? <a href="#" class="switch-link" id="switch-to-register">Зарегистрироваться</a></p>
+                        </div>
+                    </form>
+                    
+                    <form class="account-form hidden" id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Ваше имя</label>
+                            <input type="text" id="register-name" placeholder="Введите ваше имя" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-email">Электронная почта</label>
+                            <input type="email" id="register-email" placeholder="example@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-password">Пароль</label>
+                            <input type="password" id="register-password" placeholder="Придумайте пароль" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-confirm">Подтвердите пароль</label>
+                            <input type="password" id="register-confirm" placeholder="Повторите пароль" required>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="register-agreement" required>
+                            <label for="register-agreement">Я соглашаюсь на обработку персональных данных</label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-submit btn-hero-main">
+                            <i class="fas fa-user-plus"></i>
+                            Зарегистрироваться
+                        </button>
+                        
+                        <div class="account-divider">
+                            <span>или</span>
+                        </div>
+                        
+                        <div class="social-login">
+                            <button type="button" class="btn-social btn-google">
+                                <i class="fab fa-google"></i>
+                                Зарегистрироваться через Google
+                            </button>
+                            <button type="button" class="btn-social btn-vk">
+                                <i class="fab fa-vk"></i>
+                                Зарегистрироваться через VK
+                            </button>
+                        </div>
+                        
+                        <div class="account-switch">
+                            <p>Уже есть аккаунт? <a href="#" class="switch-link" id="switch-to-login">Войти</a></p>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="account-features">
+                    <h3>Что вы получите после входа:</h3>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-book-open"></i>
+                            <div>
+                                <h4>Доступ к курсам</h4>
+                                <p>Продолжайте обучение с того места, где остановились</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Отслеживание прогресса</h4>
+                                <p>Смотрите статистику и достижения</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-certificate"></i>
+                            <div>
+                                <h4>Сертификаты</h4>
+                                <p>Получайте сертификаты о прохождении курсов</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Сообщество</h4>
+                                <p>Общайтесь с другими учениками и носителями языка</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+       <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">&#28450;</div>
+                        <div class="logo-text">
+                            <span class="logo-main">Hanzi Flow</span>
+                            <span class="logo-sub">Поток иероглифов</span>
+                        </div>
+                    </a>
+                    <p class="footer-description">Инновационная платформа для изучения китайского языка через погружение и интерактивные технологии.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>О платформе</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="courses.html">Курсы</a></li>
+                        <li><a href="#teachers">Преподаватели</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Курсы</h3>
+                    <ul class="footer-links">
+                        <li><a href="courses.html#all">Все курсы</a></li>
+                        <li><a href="courses.html#beginner">Основы</a></li>
+                        <li><a href="courses.html#business">Бизнес</a></li>
+                        <li><a href="courses.html#exams">Подготовка к экзаменам</a></li>
+                        <li><a href="courses.html#conv">Разговорные</a></li>
+                        <li><a href="courses.html#travel">Путешествия</a></li>
+                        <li><a href="courses.html#culture">Культура</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Поддержка: +7 (800) 123-45-67</a></li>
+                        <li><a href="#">Вопросы и ответы</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Условия использования</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Hanzi Flow. Все права защищены.</p>
+                <p>Сайт создан для образовательных целей</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script-account.js"></script>
+</body>
+</html>
